@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicTax</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/payment.css">
+    <link rel="stylesheet" href="css/receipt.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page-container">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-brand">
+                    <span class="app-icon">🏛️</span>
+                    <h1>CivicTax - An OPTMS</h1>
+                </div>
+                <div class="navbar-actions" id="landing-nav-actions">
+                    <button class="btn btn-outline" onclick="navigateTo('login')">Login</button>
+                    <button class="btn btn-primary" onclick="navigateTo('register')">Register</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="landing-content">
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Manage Your Property Tax Easily With CivicTax</h2>
+                    <p>A simple, secure, and efficient platform designed to help you easily calculate, pay, and track your property taxes online. With a user-friendly interface and seamless workflow, it ensures faster payments, accurate calculations, and complete transparency—making tax management convenient for every property owner. </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-large" onclick="navigateTo('login')">Login</button>
+                        <button class="btn btn-outline btn-large" onclick="navigateTo('register')">Create Account</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-illustration"><img src="assets/images/hands-working-with-office-items.jpg" style="width: 700px; height: auto;"></div>
+                </div>
+            </section>
+
+            <section class="features">
+                <h3>Key Features</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h4>Quick Search</h4>
+                        <p>Search properties by ID or owner name instantly</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h4>Tax Calculation</h4>
+                        <p>Accurate tax calculation based on property details</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h4>Easy Payment</h4>
+                        <p>Pay via UPI, Card, or Net Banking</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📄</div>
+                        <h4>Receipt Management</h4>
+                        <p>Download and view receipts anytime</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 CivicTax - OPTMS. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="register-page" class="page-container hidden">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-brand">
+                    <span class="app-icon">🏛️</span>
+                    <h1>CivicTax - An OPTMS</h1>
+                </div>
+                <div class="navbar-actions">
+                    <button class="btn btn-outline" onclick="navigateTo('login')">Login</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="auth-container">
+            <div class="auth-box">
+                <h2>Create Account</h2>
+                <p class="auth-subtitle">Join us to manage your property taxes</p>
+
+                <form id="register-form" onsubmit="handleRegistration(event)">
+                    <div class="form-group">
+                        <label for="reg-fullname">Full Name *</label>
+                        <input type="text" id="reg-fullname" placeholder="Enter your full name" required>
+                        <span class="error-message" id="error-fullname"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-mobile">Mobile Number *</label>
+                        <input type="tel" id="reg-mobile" placeholder="10-digit mobile number" required>
+                        <span class="error-message" id="error-mobile"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">Email *</label>
+                        <input type="email" id="reg-email" placeholder="your@email.com" required>
+                        <span class="error-message" id="error-email"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">Password *</label>
+                        <input type="password" id="reg-password" placeholder="Min 8 chars (A-Z, a-z, 0-9, @!#$)" required>
+                        <span class="error-message" id="error-password"></span>
+                        <small class="password-hint">Must contain uppercase, lowercase, number & special character</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-confirm-password">Confirm Password *</label>
+                        <input type="password" id="reg-confirm-password" placeholder="Confirm password" required>
+                        <span class="error-message" id="error-confirm-password"></span>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary btn-block" onclick="generateOTP()" id="otp-btn">Generate OTP</button>
+
+                    <div id="otp-section" class="hidden">
+                        <div class="divider">OTP Verification</div>
+                        <div class="form-group">
+                            <label for="otp-input">Enter OTP (6 digits) *</label>
+                            <input type="text" id="otp-input" placeholder="123456" maxlength="6" required>
+                            <span class="error-message" id="error-otp"></span>
+                            <small class="info-message">OTP sent to console (MVP mode). Check browser console.</small>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-block" onclick="verifyOTP()">Verify OTP</button>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="submit-register-btn" disabled>Register</button>
+                </form>
+
+                <p class="auth-footer">Already have an account? <a href="#" onclick="navigateTo('login')">Login here</a></p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page-container hidden">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-brand">
+                    <span class="app-icon">🏛️</span>
+                    <h1>CivicTax - An OPTMS</h1>
+                </div>
+                <div class="navbar-actions">
+                    <button class="btn btn-outline" onclick="navigateTo('register')">Register</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="auth-container">
+            <div class="auth-box">
+                <h2>Login</h2>
+                <p class="auth-subtitle">Access your property tax account</p>
+
+                <div id="login-error" class="alert alert-error hidden"></div>
+
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email *</label>
+                        <input type="email" id="login-email" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password *</label>
+                        <input type="password" id="login-password" placeholder="Enter password" required>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-me">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+
+                <div class="auth-links">
+                    <a href="#" class="link">Forgot Password?</a>
+                </div>
+
+                <p class="auth-footer">Don't have an account? <a href="#" onclick="navigateTo('register')">Register here</a></p>
+
+                <div class="test-credentials">
+                    <small><strong>Test Credentials:</strong><br>
+                    Email: test@example.com | Password: Test@1234</small>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-page" class="page-container hidden">
+        <nav class="navbar navbar-dashboard">
+            <div class="navbar-container">
+                <div class="navbar-brand">
+                    <span class="app-icon">🏛️</span>
+                    <h1>CivicTax - An OPTMS</h1>
+                </div>
+                <div class="navbar-actions">
+                    <span class="welcome-text">Welcome, <strong id="dashboard-username"></strong></span>
+                    <button class="btn btn-outline btn-sm" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="showDashboardSection('overview'); return false;">
+            <span class="nav-icon"><img src="assets/images/image1.png" width="25px"         style="position: relative; top: 5px;">
+            </span>
+            <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showDashboardSection('my-properties'); return false;">
+            <span class="nav-icon"><img src="assets/images/image3.png" width="25px"         style="position: relative; top: 5px;"></span>
+            <span>My Properties</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showDashboardSection('history'); return false;">
+            <span class="nav-icon"><img src="assets/images/image.png" width="22px"         style="position: relative; top: 5px;"></span>
+            <span>Payment History</span>
+        </a>
+        <hr>
+        <a href="#" class="nav-item" onclick="handleLogout(); return false;">
+            <span class="nav-icon"><img src="assets/images/image2.png" width="20px" style="position: relative; top: 4px;"></span>
+            <span>Logout</span>
+        </a>
+    </nav>
+</aside>
+
+
+            <main class="dashboard-content">
+                <!-- Dashboard Overview Section -->
+                <section id="dashboard-overview" class="dashboard-section">
+                    <div class="search-section">
+                        <h3>Search Property</h3>
+                        <div class="search-form">
+                            <input type="text" id="search-property-id" placeholder="Enter Property ID (e.g., PROP001)">
+                            <input type="text" id="search-owner-name" placeholder="Enter Owner Name">
+                            <button class="btn btn-primary" onclick="searchProperty()">Search</button>
+                            <button class="btn btn-outline" onclick="clearSearch()">Clear</button>
+                        </div>
+                        <div id="search-error" class="alert alert-error hidden"></div>
+                        <div id="search-results" class="search-results hidden">
+                            <h4>Search Results</h4>
+                            <div id="results-container"></div>
+                        </div>
+                    </div>
+
+                    <div class="stats-section">
+                        <h3>Quick Stats</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">🏠</div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="total-properties">0</div>
+                                    <div class="stat-label">Total Properties</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">💰</div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="pending-tax">₹0</div>
+                                    <div class="stat-label">Pending Tax</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📅</div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="last-payment">N/A</div>
+                                    <div class="stat-label">Last Payment</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-payments-section">
+                        <h3>Recent Payments</h3>
+                        <div id="recent-payments-container"></div>
+                    </div>
+                </section>
+                <!-- My Properties Section - NEW -->
+                <section id="dashboard-my-properties" class="dashboard-section hidden">
+                    <h2>My Properties</h2>
+                    <p style="color: #6B7280; margin-bottom: 24px;">View all your properties and pay pending taxes</p>
+                    
+                    <div id="my-properties-container" class="properties-grid">
+                        <!-- Properties will be loaded here by JavaScript -->
+                    </div>
+
+                    <div id="no-properties-message" class="empty-state hidden">
+                        <p>No properties found</p>
+                    </div>
+                </section>
+
+
+                <!-- Payment History Section -->
+                <section id="dashboard-history" class="dashboard-section hidden">
+                    <h2>Payment History</h2>
+                    
+                    <div class="filter-section">
+                        <div class="filter-group">
+                            <label for="filter-from-date">From Date:</label>
+                            <input type="date" id="filter-from-date">
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-to-date">To Date:</label>
+                            <input type="date" id="filter-to-date">
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-property">Property:</label>
+                            <select id="filter-property">
+                                <option value="">All Properties</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" onclick="applyFilters()">Apply Filters</button>
+                        <button class="btn btn-outline" onclick="clearFilters()">Clear</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="payments-table">
+                            <thead>
+                                <tr>
+                                    <th>Receipt ID</th>
+                                    <th>Property ID</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payments-table-body">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="no-payments-message" class="empty-state hidden">
+                        <p>No payment history found</p>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="btn btn-sm btn-outline" id="prev-page-btn" onclick="previousPage()">← Previous</button>
+                        <span id="page-info">Page 1</span>
+                        <button class="btn btn-sm btn-outline" id="next-page-btn" onclick="nextPage()">Next →</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Property Details Page -->
+    <div id="property-details-page" class="page-container hidden">
+        <nav class="navbar navbar-dashboard">
+            <div class="navbar-container">
+                <div class="navbar-brand">
+                    <span class="app-icon">🏛️</span>
+                    <h1>CivicTax - An OPTMS</h1>
+                </div>
+                <div class="navbar-actions">
+                    <button class="btn btn-outline btn-sm" onclick="navigateTo('dashboard')">← Dashboard</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="property-details-container">
+            <div class="breadcrumb">
+                <a href="#" onclick="navigateTo('dashboard')">Dashboard</a>
+                <span>/</span>
+                <span>Property Details</span>
+            </div>
+
+            <div class="property-details-content">
+                <div class="property-info-card">
+                    <h2>Property Information</h2>
+                    <div class="property-grid">
+                        <div class="property-field">
+                            <label>Property ID</label>
+                            <p id="prop-id"></p>
+                        </div>
+                        <div class="property-field">
+                            <label>Owner Name</label>
+                            <p id="prop-owner"></p>
+                        </div>
+                        <div class="property-field">
+                            <label>Address</label>
+                            <p id="prop-address"></p>
+                        </div>
+                        <div class="property-field">
+                            <label>Property Type</label>
+                            <p id="prop-type"></p>
+                        </div>
+                        <div class="property-field">
+                            <label>Size (sqft)</label>
+                            <p id="prop-size"></p>
+                        </div>
+                        <div class="property-field">
+                            <label>Construction Year</label>
+                            <p id="prop-year"></p>
+                        </div>
+                        <div class="property-field">
+                            <label>Location Zone</label>
+                            <p id="prop-zone"></p>
+                        </div>
+                        <div class="property-field">
+                            <label>Tax Status</label>
+                            <p><span id="prop-status" class="status-badge"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tax-calculation-card">
+                    <h2>Tax Calculation</h2>
+                    <div class="tax-breakdown">
+                        <div class="tax-row">
+                            <span>Base Tax (per sqft/month)</span>
+                            <strong>₹<span id="tax-base">0</span></strong>
+                        </div>
+                        <div class="tax-row">
+                            <span>Area Charge (Size × Base)</span>
+                            <strong>₹<span id="tax-area">0</span></strong>
+                        </div>
+                        <div class="tax-row">
+                            <span>Age Factor</span>
+                            <strong><span id="tax-age">0.00</span></strong>
+                        </div>
+                        <div class="tax-row">
+                            <span>Location Multiplier</span>
+                            <strong><span id="tax-location">0.00</span></strong>
+                        </div>
+                        <div class="tax-row divider-row">
+                            <span>Total Annual Tax</span>
+                            <strong class="total-tax">₹<span id="tax-total">0</span></strong>
+                        </div>
+                        <div class="tax-row">
+                            <span>Due Date</span>
+                            <strong id="tax-due-date"></strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-actions">
+                    <button class="btn btn-primary btn-large" onclick="navigateTo('payment')">Proceed to Payment</button>
+                    <button class="btn btn-outline" onclick="navigateTo('dashboard')">Back to Dashboard</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Payment Page -->
+ <!-- Payment Page -->
+<div id="payment-page" class="page-container hidden">
+    <nav class="navbar navbar-dashboard">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <span class="app-icon">🏛️</span>
+                <h1>CivicTax - An OPTMS</h1>
+            </div>
+            <div class="navbar-actions">
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('property-details')">← Back</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="payment-container">
+        <div class="breadcrumb">
+            <a href="#" onclick="navigateTo('dashboard')">Dashboard</a>
+            <span>/</span>
+            <a href="#" onclick="navigateTo('property-details')">Property Details</a>
+            <span>/</span>
+            <span>Payment</span>
+        </div>
+
+        <div class="payment-content">
+            <div class="payment-summary-card">
+                <h2>Payment Summary</h2>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <label>Property ID</label>
+                        <p id="payment-prop-id"></p>
+                    </div>
+                    <div class="summary-item">
+                        <label>Total Amount</label>
+                        <p class="total-amount">₹<span id="payment-amount">0</span></p>
+                    </div>
+                    <div class="summary-item">
+                        <label>Due Date</label>
+                        <p id="payment-due-date"></p>
+                    </div>
+                </div>
+                <div class="security-badge">
+                    <span>🔒</span> Secure Payment
+                </div>
+            </div>
+
+            <div class="payment-methods-card">
+                <h2>Select Payment Method</h2>
+
+                <div class="payment-methods">
+                    <label class="payment-method-label">
+                        <input type="radio" name="payment-method" value="upi" onchange="showPaymentForm('upi')">
+                        <span class="method-icon">📱</span>
+                        <span class="method-name">UPI</span>
+                    </label>
+                    <label class="payment-method-label">
+                        <input type="radio" name="payment-method" value="card" onchange="showPaymentForm('card')">
+                        <span class="method-icon">💳</span>
+                        <span class="method-name">Debit/Credit Card</span>
+                    </label>
+                    <label class="payment-method-label">
+                        <input type="radio" name="payment-method" value="netbanking" onchange="showPaymentForm('netbanking')">
+                        <span class="method-icon">🏦</span>
+                        <span class="method-name">Net Banking</span>
+                    </label>
+                </div>
+
+                <!-- UPI Form -->
+                <div id="upi-form" class="payment-form hidden">
+                    <h3>UPI Payment</h3>
+                    <div class="form-group">
+                        <label for="upi-id">UPI ID *</label>
+                        <input type="text" id="upi-id" placeholder="username@bankname" required>
+                        <span class="error-message" id="error-upi"></span>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="processPayment('upi')">Pay via UPI</button>
+                </div>
+
+                <!-- Card Form -->
+                <div id="card-form" class="payment-form hidden">
+                    <h3>Debit/Credit Card</h3>
+                    <div class="form-group">
+                        <label for="card-number">Card Number *</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        <span class="error-message" id="error-card-number"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-holder">Card Holder Name *</label>
+                            <input type="text" id="card-holder" placeholder="Full name" required>
+                            <span class="error-message" id="error-card-holder"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry Date *</label>
+                            <input type="text" id="card-expiry" placeholder="12/25" maxlength="5" required>
+                            <span class="error-message" id="error-card-expiry"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV *</label>
+                            <input type="text" id="card-cvv" placeholder="123" maxlength="4" required>
+                            <span class="error-message" id="error-card-cvv"></span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="processPayment('card')">Pay Now</button>
+                </div>
+
+                <!-- Net Banking -->
+                <div id="netbanking-form" class="payment-form hidden">
+                    <h3>Net Banking</h3>
+                    <div class="form-group">
+                        <label for="bank-select">Select Bank *</label>
+                        <select id="bank-select">
+                            <option value="">Choose a bank</option>
+                            <option value="hdfc">HDFC Bank</option>
+                            <option value="icici">ICICI Bank</option>
+                            <option value="sbi">SBI</option>
+                            <option value="axis">Axis Bank</option>
+                            <option value="boi">Bank of India</option>
+                        </select>
+                        <span class="error-message" id="error-bank"></span>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="processPayment('netbanking')">Proceed to Bank</button>
+                </div>
+
+            </div> <!-- Close payment-methods-card -->
+        </div> <!-- Close payment-content -->
+    </main> <!-- Close payment-container -->
+</div> <!-- CLOSE PAYMENT PAGE -->
+
+<!-- Payment Confirmation Page -->
+<div id="payment-confirmation-page" class="page-container hidden">
+    <nav class="navbar navbar-dashboard">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <span class="app-icon">🏛️</span>
+                <h1>CivicTax - An OPTMS</h1>
+            </div>
+        </div>
+    </nav>
+
+    <main class="confirmation-container">
+        <div class="confirmation-content">
+            <div class="success-icon">✓</div>
+            <h1>Payment Successful!</h1>
+
+            <div class="receipt-info-card">
+                <h2>Receipt Details</h2>
+                <div class="receipt-info-grid">
+                    <div class="receipt-item">
+                        <label>Receipt ID</label>
+                        <div class="receipt-value">
+                            <span id="conf-receipt-id">-</span>
+                            <button class="btn btn-sm btn-outline" onclick="copyToClipboard('conf-receipt-id')">Copy</button>
+                        </div>
+                    </div>
+                    <div class="receipt-item">
+                        <label>Property ID</label>
+                        <p id="conf-property-id">-</p>
+                    </div>
+                    <div class="receipt-item">
+                        <label>Owner Name</label>
+                        <p id="conf-owner-name">-</p>
+                    </div>
+                    <div class="receipt-item">
+                        <label>Amount Paid</label>
+                        <p id="conf-amount">-</p>
+                    </div>
+                    <div class="receipt-item">
+                        <label>Payment Date</label>
+                        <p id="conf-date">-</p>
+                    </div>
+                    <div class="receipt-item">
+                        <label>Transaction ID</label>
+                        <p id="conf-transaction-id">-</p>
+                    </div>
+                    <div class="receipt-item">
+                        <label>Payment Method</label>
+                        <p id="conf-method">-</p>
+                    </div>
+                    <div class="receipt-item">
+                        <label>Status</label>
+                        <p><span class="status-badge status-success">Success</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="confirmation-actions">
+                <button class="btn btn-secondary" onclick="navigateTo('receipt')">View Receipt</button>
+                <button class="btn btn-primary" onclick="downloadReceipt()">Download Receipt</button>
+                <button class="btn btn-outline" onclick="navigateTo('dashboard')">Back to Dashboard</button>
+            </div>
+        </div> <!-- Close confirmation-content -->
+    </main> <!-- Close confirmation-container -->
+</div> <!-- CLOSE PAYMENT CONFIRMATION PAGE -->
+
+<!-- Receipt Page -->
+<div id="receipt-page" class="page-container hidden">
+    <nav class="navbar navbar-dashboard">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <span class="app-icon">🏛️</span>
+                <h1>CivicTax - An OPTMS</h1>
+            </div>
+            <div class="navbar-actions">
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('dashboard')">← Dashboard</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="receipt-container">
+        <div class="receipt-toolbar">
+            <button class="btn btn-secondary" onclick="window.print()">🖨️ Print</button>
+            <button class="btn btn-primary" onclick="downloadReceiptPDF()">📥 Download PDF</button>
+            <button class="btn btn-outline" onclick="navigateTo('dashboard')">← Dashboard</button>
+        </div>
+
+        <div id="receipt-content" class="receipt">
+            <div class="receipt-header">
+                <div class="receipt-logo">🏛️</div>
+                <h1>Property Tax Receipt</h1>
+                <p>Official Tax Payment Receipt</p>
+            </div>
+
+            <div class="receipt-section">
+                <h3>Receipt Information</h3>
+                <div class="receipt-grid">
+                    <div class="receipt-row">
+                        <span class="receipt-label">Receipt ID:</span>
+                        <span class="receipt-value" id="receipt-id">-</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Receipt Date:</span>
+                        <span class="receipt-value" id="receipt-date">-</span>
+                    </div>
+                </div>
+                <div class="qr-code" id="receipt-qr" style="width: 150px; height: 150px; margin: 20px auto; border: 2px solid #E5E7EB; border-radius: 8px;"></div>
+            </div>
+
+            <div class="receipt-section">
+                <h3>Property Details</h3>
+                <table class="receipt-table">
+                    <tr>
+                        <td class="receipt-label">Property ID:</td>
+                        <td id="receipt-prop-id">-</td>
+                    </tr>
+                    <tr>
+                        <td class="receipt-label">Address:</td>
+                        <td id="receipt-address">-</td>
+                    </tr>
+                    <tr>
+                        <td class="receipt-label">Owner Name:</td>
+                        <td id="receipt-owner">-</td>
+                    </tr>
+                    <tr>
+                        <td class="receipt-label">Property Type:</td>
+                        <td id="receipt-type">-</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="receipt-section">
+                <h3>Tax Breakdown</h3>
+                <table class="receipt-table">
+                    <tr>
+                        <td class="receipt-label">Base Tax:</td>
+                        <td>₹<span id="receipt-base-tax">-</span></td>
+                    </tr>
+                    <tr>
+                        <td class="receipt-label">Area Charge:</td>
+                        <td>₹<span id="receipt-area-charge">-</span></td>
+                    </tr>
+                    <tr>
+                        <td class="receipt-label">Age Factor:</td>
+                        <td><span id="receipt-age-factor">-</span></td>
+                    </tr>
+                    <tr>
+                        <td class="receipt-label">Location Multiplier:</td>
+                        <td><span id="receipt-location-mult">-</span></td>
+                    </tr>
+                    <tr class="receipt-total">
+                        <td class="receipt-label">Total Tax:</td>
+                        <td><strong>₹<span id="receipt-total-tax">-</span></strong></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="receipt-section">
+                <h3>Payment Details</h3>
+                <table class="receipt-table">
+                    <tr>
+                        <td class="receipt-label">Amount Paid:</td>
+                        <td><strong>₹<span id="receipt-amount-paid">-</span></strong></td>
+                    </tr>
+                    <tr>
+                        <td class="receipt-label">Payment Method:</td>
+                        <td id="receipt-payment-method">-</td>
+                    </tr>
+                    <tr>
+                        <td class="receipt-label">Transaction ID:</td>
+                        <td id="receipt-txn-id">-</td>
+                    </tr>
+                    <tr>
+                        <td class="receipt-label">Payment Date & Time:</td>
+                        <td id="receipt-payment-date">-</td>
+                    </tr>
+                    <tr>
+                        <td class="receipt-label">Status:</td>
+                        <td><span class="status-badge status-success">✓ Success</span></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="receipt-footer">
+                <p>This is an electronically generated receipt and does not require a signature.</p>
+                <p>For queries, contact: support@civictax.gov.in | +91-1800-XXX-XXXX</p>
+                <p>&copy; 2025 CivicTax - OPTMS. All rights reserved.</p>
+            </div>
+        </div> <!-- Close receipt-content -->
+    </main> <!-- Close receipt-container -->
+</div> <!-- CLOSE RECEIPT PAGE -->
+
+
+
+    <!-- Notifications Container -->
+    <div id="notifications-container"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/dummy-data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/property.js"></script>
+    <script src="js/tax.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/receipt.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
